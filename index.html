@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clement Klenam (Kobby), full-stack software engineer and technology entrepreneur.">
+  <title>Clement Klenam — Developer Profile</title>
+  <script>
+    // Set the theme before painting to avoid a flash on return visits.
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch (_) {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+        ? saved : prefersDark ? 'dark' : 'light';
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f1ed;
+      --surface: #fffdf9;
+      --panel: #f7f4ef;
+      --ink: #201e1b;
+      --muted: #59554f;
+      --line: #dcd6ce;
+      --accent: #c4470b;
+      --accent-bright: #ff681c;
+      --accent-soft: #ffeadc;
+      --art: #efe6da;
+      --art-line: #d8c8b8;
+      --shadow: 0 24px 70px #34261712, 0 3px 10px #34261708;
+      --ease: 220ms ease;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #141414;
+      --surface: #1e1e1e;
+      --panel: #252424;
+      --ink: #f6f1e9;
+      --muted: #bcb5ab;
+      --line: #393633;
+      --accent: #ff8950;
+      --accent-bright: #ff681c;
+      --accent-soft: #39271e;
+      --art: #29231f;
+      --art-line: #49382c;
+      --shadow: 0 24px 70px #0005, 0 3px 10px #0003;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 0; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--ease), color var(--ease);
+    }
+    button { font: inherit; }
+    .page {
+      width: min(100% - 32px, 1040px);
+      margin: 0 auto;
+      padding: 28px 0;
+    }
+    .masthead, .brand, .theme-toggle, .availability, .interest, .footer {
+      display: flex;
+      align-items: center;
+    }
+    .masthead { justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .brand { gap: 10px; min-width: 0; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+    .brand-name { font-size: .82rem; font-weight: 750; letter-spacing: .12em; }
+    .brand-mark, .availability, .interest, .monogram, .portrait { transition: background-color var(--ease), color var(--ease), border-color var(--ease); }
+    .theme-toggle {
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 650;
+      transition: background-color var(--ease), border-color var(--ease), transform var(--ease);
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle:active { transform: scale(.96); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .theme-toggle svg { width: 18px; height: 18px; stroke: var(--accent); }
+    .sun { display: none; }
+    [data-theme="dark"] .sun { display: block; }
+    [data-theme="dark"] .moon { display: none; }
+    .profile {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: enter 550ms ease both;
+      transition: background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+    .identity {
+      display: grid;
+      gap: 24px;
+      padding: 24px;
+      align-items: center;
+    }
+    .eyebrow, .section-label, .art-caption, .skill-index {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow { color: var(--accent); margin: 0 0 12px; }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.35rem, 7.5vw, 4.5rem);
+      font-weight: 740;
+      line-height: 1.02;
+      letter-spacing: -.065em;
+      overflow-wrap: anywhere;
+    }
+    .role { margin: 14px 0 20px; color: var(--muted); line-height: 1.5; font-size: clamp(1rem, 2vw, 1.18rem); }
+    .availability {
+      display: inline-flex;
+      gap: 9px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .portrait {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 170px;
+      overflow: hidden;
+      border: 1px solid var(--art-line);
+      border-radius: 16px;
+      background: radial-gradient(ellipse at 60% 38%, var(--accent-soft), transparent 68%), var(--art);
+      isolation: isolate;
+    }
+    .portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--art-line); }
+    .monogram {
+      display: grid;
+      place-items: center;
+      width: 92px;
+      height: 92px;
+      border: 1px solid var(--accent);
+      border-radius: 25px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 5px 5px 0 var(--accent-soft), 0 12px 28px #0002;
+      font-size: 2.7rem;
+      font-weight: 750;
+      letter-spacing: -.09em;
+      padding-right: .09em;
+      transform: rotate(-6deg);
+    }
+    .art-caption {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      color: var(--muted);
+      font-size: .6rem;
+      letter-spacing: .08em;
+    }
+    .details { padding: 0 24px; }
+    .section { border-top: 1px solid var(--line); padding: 24px 0; }
+    .section-label { display: flex; gap: 10px; align-items: center; color: var(--muted); margin: 0 0 14px; }
+    .section-label::before { content: ""; width: 18px; height: 2px; background: var(--accent-bright); }
+    .intro p { margin: 0; max-width: 78ch; color: var(--ink); line-height: 1.75; font-size: 1rem; }
+    .skills {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .skill {
+      min-width: 0;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      transition: transform var(--ease), border-color var(--ease), background-color var(--ease);
+    }
+    .skill-index { display: block; color: var(--accent); margin-bottom: 12px; }
+    .skill h3 { margin: 0 0 5px; font-size: 1.12rem; letter-spacing: -.025em; }
+    .skill p { margin: 0; color: var(--muted); font-size: .87rem; line-height: 1.5; }
+    @media (hover: hover) {
+      .skill:hover { transform: translateY(-3px); border-color: var(--accent); }
+    }
+    .interests { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .interest {
+      gap: 7px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 7px 11px;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 550;
+    }
+    .interest::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .footer {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 18px 24px;
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: .76rem;
+      line-height: 1.5;
+    }
+    .footer p { margin: 0; }
+    .footer .motto { color: var(--ink); font-weight: 600; }
+    /* Developer terminal */
+    .terminal {
+      min-width: 0;
+      border: 1px solid #443b34;
+      border-radius: 16px;
+      background: #191817;
+      color: #f6f1e9;
+      overflow: hidden;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: .85rem;
+    }
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #39332e;
+      background: #24211f;
+      color: #c5bdb3;
+      font-size: .75rem;
+    }
+    .terminal-dots { display: flex; gap: 5px; }
+    .terminal-dots span { width: 8px; height: 8px; border-radius: 50%; background: #65594e; }
+    .terminal-dots span:first-child { background: #ff681c; }
+    .terminal-log {
+      max-height: 260px;
+      overflow: auto;
+      padding: 16px 16px 4px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+      scrollbar-color: #65594e #191817;
+    }
+    .terminal-log p { margin: 0 0 8px; white-space: pre-wrap; }
+    .terminal-log .command-line { color: #ff8950; margin-top: 10px; }
+    .terminal-log .terminal-response { color: #e0d9cf; }
+    .terminal-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px 16px;
+    }
+    .terminal-prompt { color: #ff8950; font-weight: 700; flex-shrink: 0; }
+    .terminal-input {
+      min-width: 0;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px;
+      border: 1px solid #65594e;
+      border-radius: 8px;
+      background: #24211f;
+      color: #f6f1e9;
+      font: inherit;
+    }
+    .terminal-input::placeholder { color: #bcb5ab; }
+    .terminal-run, .terminal-shortcut {
+      min-height: 44px;
+      border: 1px solid #65594e;
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: #24211f;
+      color: #f6f1e9;
+      cursor: pointer;
+      font: inherit;
+    }
+    .terminal-run { color: #191817; background: #ff8950; border-color: #ff8950; font-weight: 700; }
+    .terminal-run:hover, .terminal-shortcut:hover { border-color: #ff8950; }
+    .terminal-run:active, .terminal-shortcut:active { transform: scale(.97); }
+    .terminal :focus-visible { outline: 2px solid #ff8950; outline-offset: 2px; }
+    .terminal-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; }
+    .terminal-shortcut { color: #ffab7e; }
+    @media (max-width: 380px) {
+      .terminal-bar, .terminal-log { padding-inline: 10px; }
+      .terminal-form { padding-inline: 10px; gap: 5px; }
+      .terminal-shortcuts { padding-inline: 10px; }
+    }
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (min-width: 640px) {
+      .page { width: min(100% - 64px, 1040px); padding: 44px 0; }
+      .masthead { margin-bottom: 28px; }
+      .identity { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); padding: 38px; gap: 30px; }
+      .portrait { min-height: 210px; }
+      .monogram { width: 112px; height: 112px; font-size: 3.3rem; }
+      .details { padding: 0 38px; }
+      .section { padding: 27px 0; }
+      .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .footer { padding: 18px 38px; }
+    }
+    @media (min-width: 900px) {
+      .identity { padding: 48px; gap: 42px; }
+      .details { padding: 0 48px; }
+      .footer { padding-inline: 48px; }
+      .portrait { min-height: 230px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">K.</span><span class="brand-name">KOBBY / DEV</span></div>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <span aria-hidden="true">Dark mode</span>
+      </button>
+    </header>
+    <main>
+      <article class="profile" aria-labelledby="profile-name">
+        <header class="identity">
+          <div>
+            <p class="eyebrow">Developer profile / 01</p>
+            <h1 id="profile-name">Clement Klenam</h1>
+            <p class="role">Full-Stack Software Engineer &amp; Technology Entrepreneur</p>
+            <span class="availability"><span class="status-dot" aria-hidden="true"></span>Building &amp; Exploring</span>
+          </div>
+          <div class="portrait" aria-hidden="true">
+            <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" fill="none">
+              <defs>
+                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="currentColor" stroke-width="1"/></pattern>
+              </defs>
+              <path fill="url(#grid)" d="M0 0h320v220H0z"/>
+              <g stroke="currentColor" stroke-width="1.2">
+                <circle cx="160" cy="110" r="65"/><circle cx="160" cy="110" r="88"/><circle cx="160" cy="110" r="112"/>
+                <path d="M0 110h320M160 0v220M0 205 320 15"/>
+              </g>
+              <g fill="#ff681c"><circle cx="74" cy="92" r="3"/><circle cx="236" cy="155" r="3"/></g>
+            </svg>
+            <span class="monogram">CK</span>
+            <span class="art-caption">CK / 001</span>
+          </div>
+        </header>
+        <div class="details">
+          <section class="section intro" aria-labelledby="intro-heading">
+            <h2 class="section-label" id="intro-heading">Introduction</h2>
+            <p>I build technology solutions that solve practical problems. My interests span full-stack engineering, financial technology, business automation and the development of scalable digital products. I enjoy turning ideas into functional products through thoughtful engineering and product-focused problem-solving.</p>
+          </section>
+          <section class="section" aria-labelledby="skills-heading">
+            <h2 class="section-label" id="skills-heading">Technical expertise</h2>
+            <ul class="skills">
+              <li class="skill"><span class="skill-index" aria-hidden="true">01 / Frontend</span><h3>React.js</h3><p>Frontend Engineering for responsive, component-driven interfaces.</p></li>
+              <li class="skill"><span class="skill-index" aria-hidden="true">02 / Backend</span><h3>Node.js</h3><p>Backend Development for reliable server-side applications.</p></li>
+              <li class="skill"><span class="skill-index" aria-hidden="true">03 / APIs</span><h3>Python / FastAPI</h3><p>API Development for structured, scalable services.</p></li>
+            </ul>
+          </section>
+          <section class="section" aria-labelledby="interests-heading">
+            <h2 class="section-label" id="interests-heading">Areas of interest</h2>
+            <ul class="interests">
+              <li class="interest">Full-Stack Engineering</li>
+              <li class="interest">FinTech &amp; Innovation</li>
+              <li class="interest">Product Development</li>
+            </ul>
+          </section>
+        </div>
+        <div class="details">
+          <section class="section" aria-labelledby="terminal-heading">
+            <h2 class="section-label" id="terminal-heading">Developer terminal</h2>
+            <div class="terminal">
+              <div class="terminal-bar" aria-hidden="true">
+                <span class="terminal-dots"><span></span><span></span><span></span></span>
+                <span>kobby@profile: ~</span>
+              </div>
+              <div class="terminal-log" id="terminal-log" role="log" aria-label="Terminal output" aria-live="polite" aria-relevant="additions" tabindex="0">
+                <p class="terminal-response">Welcome to Kobby's profile terminal. Type help to see available commands.</p>
+              </div>
+              <form class="terminal-form" id="terminal-form">
+                <label class="terminal-prompt" for="terminal-input" aria-label="Command">&gt;_</label>
+                <input class="terminal-input" id="terminal-input" name="command" type="text" placeholder="Enter a command" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <button class="terminal-run" type="submit">Run</button>
+              </form>
+              <div class="terminal-shortcuts" aria-label="Quick commands">
+                <button class="terminal-shortcut" type="button" data-command="help">help</button>
+                <button class="terminal-shortcut" type="button" data-command="skills">skills</button>
+                <button class="terminal-shortcut" type="button" data-command="interest">interest</button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <footer class="footer">
+          <p class="motto">Designed with curiosity. Built with purpose.</p>
+          <p>&copy; <span id="year"></span> Clement Klenam</p>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector('.theme-toggle');
+    function syncToggle() {
+      toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    }
+    syncToggle();
+    toggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      syncToggle();
+      try { localStorage.setItem('profile-theme', theme); } catch (_) {}
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Profile commands stay local and never execute system commands.
+    const terminalForm = document.getElementById('terminal-form');
+    const terminalInput = document.getElementById('terminal-input');
+    const terminalLog = document.getElementById('terminal-log');
+    const commandHistory = [];
+    let historyPosition = 0;
+
+    function appendTerminalLine(text, className) {
+      const line = document.createElement('p');
+      line.className = className;
+      line.textContent = text;
+      terminalLog.appendChild(line);
+      while (terminalLog.children.length > 100) terminalLog.firstElementChild.remove();
+      terminalLog.scrollTop = terminalLog.scrollHeight;
+    }
+
+    function runCommand(value) {
+      const command = value.trim().toLowerCase();
+      if (!command) return;
+      commandHistory.push(command);
+      if (commandHistory.length > 50) commandHistory.shift();
+      historyPosition = commandHistory.length;
+      terminalInput.value = '';
+
+      if (command === 'clear') {
+        terminalLog.replaceChildren();
+        return;
+      }
+
+      appendTerminalLine('>_ ' + value.trim(), 'command-line');
+      let response;
+      switch (command) {
+        case 'help':
+          response = 'Available commands:\nhelp      Show available commands\nskills    List technical expertise\ninterest  List areas of interest\nclear     Clear terminal output';
+          break;
+        case 'skills':
+          response = Array.from(document.querySelectorAll('.skill'), skill =>
+            skill.querySelector('h3').textContent + ' - ' + skill.querySelector('p').textContent
+          ).join('\n');
+          break;
+        case 'interest':
+          response = Array.from(document.querySelectorAll('.interest'), item => item.textContent).join('\n');
+          break;
+        default:
+          response = 'Unknown command. Type help to see available commands.';
+      }
+      appendTerminalLine(response, 'terminal-response');
+    }
+
+    terminalForm.addEventListener('submit', event => {
+      event.preventDefault();
+      runCommand(terminalInput.value);
+    });
+    document.querySelectorAll('.terminal-shortcut').forEach(button => {
+      button.addEventListener('click', () => runCommand(button.dataset.command));
+    });
+    terminalInput.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+      if (!commandHistory.length) return;
+      event.preventDefault();
+      historyPosition = Math.max(0, Math.min(commandHistory.length,
+        historyPosition + (event.key === 'ArrowUp' ? -1 : 1)));
+      terminalInput.value = commandHistory[historyPosition] || '';
+    });
+  </script>
+</body>
+</html>
+
+
+
